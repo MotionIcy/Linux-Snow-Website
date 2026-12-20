@@ -1,5 +1,5 @@
 <template>
-  <v-app-bar :elevation="0" class="px-2 px-sm-4">
+  <v-app-bar :elevation="0" class="app-bar-glass px-2 px-sm-4">
     <div class="nav-grid">
       <div>
         <v-btn
@@ -72,6 +72,12 @@ const menuLinks = [...tabs, ...utilityLinks, downloadLink]
 </script>
 
 <style scoped>
+.app-bar-glass {
+  background-color: rgba(var(--v-theme-surface), 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 .nav-grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
