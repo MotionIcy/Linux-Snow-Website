@@ -2,7 +2,12 @@
   <v-app-bar :elevation="0" class="px-2 px-sm-4">
     <div class="nav-grid">
       <div>
-        <v-btn variant="text" class="px-2" :ripple="false" @click="router.push('/')">
+        <v-btn
+          variant="text"
+          class="logo-button px-2"
+          :ripple="false"
+          @click="router.push('/')"
+        >
           <img src="@/assets/logo.svg" alt="Linux Snow" class="logo-img" />
         </v-btn>
       </div>
@@ -79,6 +84,10 @@ const menuLinks = [...tabs, ...utilityLinks, downloadLink]
   width: auto;
   display: block;
   flex-shrink: 0;
+}
+
+.logo-button:hover :deep(.v-btn__overlay) {
+  opacity: 0;
 }
 
 @media (max-width: 959.98px) {
