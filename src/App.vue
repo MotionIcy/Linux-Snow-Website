@@ -5,6 +5,6 @@
 </template>
 
 <script setup lang="ts">
-import './components/common/TopBar.vue'
-import TopBar from './components/common/TopBar.vue'
+import './layouts/TopBar.vue'
+import TopBar from './layouts/TopBar.vue'
 </script>
