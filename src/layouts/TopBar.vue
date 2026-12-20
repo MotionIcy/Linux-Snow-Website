@@ -1,30 +1,70 @@
 <template>
-  <v-app-bar :elevation="0" class="px-4">
+  <v-app-bar :elevation="0" class="px-2 px-sm-4">
     <div class="nav-grid">
-      <!-- 左：logo -->
       <div>
-        <v-btn to="/" variant="text" class="px-2" :ripple="false">
+        <v-btn variant="text" class="px-2" :ripple="false" @click="router.push('/')">
           <img src="@/assets/logo.svg" alt="Linux Snow" class="logo-img" />
         </v-btn>
       </div>
 
-      <!-- 中：4 个按钮 -->
-      <nav class="d-flex ga-1">
-        <v-btn variant="text">Home</v-btn>
-        <v-btn variant="text">Arctic</v-btn>
-        <v-btn variant="text">Antarctic</v-btn>
-        <v-btn variant="text">Plasma</v-btn>
+      <nav class="d-none d-md-flex ga-1">
+        <v-btn v-for="item in tabs" :key="item.to" variant="text" :to="item.to">
+          {{ item.title }}
+        </v-btn>
       </nav>
 
-      <!-- 右：3 个按钮 -->
       <div class="d-flex ga-1 justify-end">
-        <v-btn variant="text">About</v-btn>
-        <v-btn variant="text">Links</v-btn>
-        <v-btn variant="flat" color="primary">Download</v-btn>
+        <template v-if="mdAndUp">
+          <v-btn v-for="item in utilityLinks" :key="item.to" variant="text" :to="item.to">
+            {{ item.title }}
+          </v-btn>
+          <v-btn variant="flat" color="primary" :to="downloadLink.to">
+            {{ downloadLink.title }}
+          </v-btn>
+        </template>
+        <v-btn
+          v-else
+          icon="mdi-menu"
+          variant="text"
+          aria-label="Open navigation menu"
+          @click="drawer = true"
+        />
       </div>
     </div>
   </v-app-bar>
+
+  <v-navigation-drawer v-model="drawer" temporary location="right" width="280">
+    <v-list nav>
+      <template v-for="(item, index) in menuLinks" :key="item.to">
+        <v-divider v-if="index === tabs.length" class="my-2" />
+        <v-list-item :to="item.to" :title="item.title" @click="drawer = false" />
+      </template>
+    </v-list>
+  </v-navigation-drawer>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useDisplay } from 'vuetify'
+
+const router = useRouter()
+const { mdAndUp } = useDisplay()
+const drawer = ref(false)
+
+const tabs = [
+  { title: 'Home', to: '/' },
+  { title: 'Arctic', to: '/arctic' },
+  { title: 'Antarctic', to: '/antarctic' },
+  { title: 'Plasma', to: '/plasma' },
+]
+const utilityLinks = [
+  { title: 'About', to: '/about' },
+  { title: 'Links', to: '/links' },
+]
+const downloadLink = { title: 'Download', to: '/download' }
+const menuLinks = [...tabs, ...utilityLinks, downloadLink]
+</script>
 
 <style scoped>
 .nav-grid {
@@ -35,9 +75,15 @@
 }
 
 .logo-img {
-  height: 40px; /* 按 bar 高度调，24~32 之间都行 */
+  height: 32px;
   width: auto;
-  display: block; /* 去掉 img 底部空隙 */
-  flex-shrink: 0; /* 防止被压缩 */
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (max-width: 959.98px) {
+  .nav-grid {
+    grid-template-columns: 1fr auto;
+  }
 }
 </style>
