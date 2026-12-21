@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { t } from '@/i18n'
+</script>
+
 <template>
-  <h2>Arctic</h2>
+  <v-container class="py-8">
+    <v-card-title class="text-h4">{{ t('page.arctic.title') }}</v-card-title>
+  </v-container>
 </template>

@@ -1,26 +1,33 @@
 <script setup lang="ts">
 import mainBackground from '@/assets/img/Main.jpg'
 import favicon from '@/assets/favicon.svg'
+import { t, type TranslationKey } from '@/i18n'
 
-const destinations = [
+const destinations: {
+  title: TranslationKey
+  subtitle: TranslationKey
+  description: TranslationKey
+  icon: string
+  to: string
+}[] = [
   {
-    title: 'Arctic',
-    subtitle: '北极主题',
-    description: '探索 Linux Snow 的 Arctic 页面。',
+    title: 'destination.arctic.title',
+    subtitle: 'destination.arctic.subtitle',
+    description: 'destination.arctic.description',
     icon: 'mdi-snowflake',
     to: '/arctic',
   },
   {
-    title: 'Antarctic',
-    subtitle: '南极主题',
-    description: '探索 Linux Snow 的 Antarctic 页面。',
+    title: 'destination.antarctic.title',
+    subtitle: 'destination.antarctic.subtitle',
+    description: 'destination.antarctic.description',
     icon: 'mdi-snowflake-variant',
     to: '/antarctic',
   },
   {
-    title: 'Plasma',
-    subtitle: 'KDE 桌面',
-    description: '了解 KDE Plasma 桌面体验。',
+    title: 'destination.plasma.title',
+    subtitle: 'destination.plasma.subtitle',
+    description: 'destination.plasma.description',
     icon: 'mdi-desktop-classic',
     to: '/plasma',
   },
@@ -38,8 +45,8 @@ const destinations = [
       <div class="logo-halo" aria-hidden="true">
         <img :src="favicon" alt="" class="home-image" />
       </div>
-      <h1 id="home-title" class="home-title text-center">Linux Snow</h1>
-      <p class="home-subtitle text-center">现代化新手友好的Linux发行版</p>
+      <h1 id="home-title" class="home-title text-center">{{ t('home.title') }}</h1>
+      <p class="home-subtitle text-center">{{ t('home.subtitle') }}</p>
     </div>
   </section>
 
@@ -47,11 +54,9 @@ const destinations = [
     <v-row class="mb-6" justify="center">
       <v-col cols="12" class="text-center">
         <v-card-title id="destinations-title" class="text-h4 justify-center">
-          探索 Linux Snow
+          {{ t('home.explore.heading') }}
         </v-card-title>
-        <v-card-subtitle class="text-body-1">
-          选择一个方向，开始探索。
-        </v-card-subtitle>
+        <v-card-subtitle class="text-body-1">{{ t('home.explore.subtitle') }}</v-card-subtitle>
       </v-col>
     </v-row>
     <v-row>
@@ -63,10 +68,10 @@ const destinations = [
                 <v-icon :icon="destination.icon" />
               </v-avatar>
             </template>
-            <v-card-title>{{ destination.title }}</v-card-title>
-            <v-card-subtitle>{{ destination.subtitle }}</v-card-subtitle>
+            <v-card-title>{{ t(destination.title) }}</v-card-title>
+            <v-card-subtitle>{{ t(destination.subtitle) }}</v-card-subtitle>
           </v-card-item>
-          <v-card-text>{{ destination.description }}</v-card-text>
+          <v-card-text>{{ t(destination.description) }}</v-card-text>
           <v-card-actions>
             <v-btn
               :to="destination.to"
@@ -74,7 +79,7 @@ const destinations = [
               color="primary"
               variant="text"
             >
-              了解更多
+              {{ t('destination.action') }}
             </v-btn>
           </v-card-actions>
         </v-card>
