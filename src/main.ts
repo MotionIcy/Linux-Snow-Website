@@ -8,6 +8,7 @@ import '@mdi/font/css/materialdesignicons.css'
 import 'unfonts.css'
 import App from './App.vue'
 import router from './router'
+import { setLocale } from './i18n'
 
 const vuetify = createVuetify({
   components,
@@ -16,5 +17,7 @@ const vuetify = createVuetify({
     defaultSet: 'mdi',
   },
 })
+
+setLocale('zh')
 
 createApp(App).use(vuetify).use(router).mount('#app')

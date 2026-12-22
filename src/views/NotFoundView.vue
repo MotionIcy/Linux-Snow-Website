@@ -15,7 +15,7 @@ import { t } from '@/i18n'
       />
       <h1 id="not-found-title" class="error-title">404 NOT FOUND</h1>
       <p class="error-message">{{ t('notFound.message') }}</p>
-      <v-btn :to="{ name: 'home' }" color="primary" prepend-icon="mdi-home">
+      <v-btn :to="{ name: 'home' }" color="primary" prepend-icon="mdi-home" variant="flat">
         {{ t('notFound.home') }}
       </v-btn>
     </section>
@@ -42,6 +42,7 @@ import { t } from '@/i18n'
 .error-icon {
   margin-bottom: 1.5rem;
   opacity: 0.8;
+  animation: snow-spin 12s linear infinite;
 }
 
 .error-title {
@@ -71,8 +72,15 @@ import { t } from '@/i18n'
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .error-content {
+  .error-content,
+  .error-icon {
     animation: none;
+  }
+}
+
+@keyframes snow-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 </style>
