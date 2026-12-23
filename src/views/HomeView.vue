@@ -6,6 +6,7 @@ import { t, type TranslationKey } from '@/i18n'
 interface Feature {
   title: TranslationKey
   description: TranslationKey
+  icon: TranslationKey
 }
 
 interface Destination {
@@ -13,20 +14,24 @@ interface Destination {
   subtitle: TranslationKey
   description: TranslationKey
   to: string
+  icon: TranslationKey
 }
 
 const features: Feature[] = [
   {
     title: 'home.feature.base.title',
     description: 'home.feature.base.description',
+    icon: 'home.feature.base.icon',
   },
   {
     title: 'home.feature.ready.title',
     description: 'home.feature.ready.description',
+    icon: 'home.feature.ready.icon',
   },
   {
     title: 'home.feature.flatpak.title',
     description: 'home.feature.flatpak.description',
+    icon: 'home.feature.flatpak.icon',
   },
 ]
 
@@ -36,18 +41,21 @@ const destinations: Destination[] = [
     subtitle: 'destination.arctic.subtitle',
     description: 'destination.arctic.description',
     to: '/arctic',
+    icon: 'destination.arctic.icon',
   },
   {
     title: 'destination.antarctic.title',
     subtitle: 'destination.antarctic.subtitle',
     description: 'destination.antarctic.description',
     to: '/antarctic',
+    icon: 'destination.antarctic.icon',
   },
   {
     title: 'destination.plasma.title',
     subtitle: 'destination.plasma.subtitle',
     description: 'destination.plasma.description',
     to: '/plasma',
+    icon: 'destination.plasma.icon',
   },
 ]
 </script>
@@ -62,6 +70,9 @@ const destinations: Destination[] = [
       <v-container class="hero-container">
         <v-row align="center" class="py-16">
           <v-col cols="12" md="7" class="hero-copy">
+            <v-chip color="primary" variant="tonal" class="hero-eyebrow mb-5">
+              {{ t('home.eyebrow') }}
+            </v-chip>
             <h1 id="home-title" class="hero-title">{{ t('home.title') }}</h1>
             <p class="hero-subtitle mt-4">{{ t('home.subtitle') }}</p>
             <div class="d-flex flex-wrap ga-3 mt-6">
@@ -72,6 +83,20 @@ const destinations: Destination[] = [
                 {{ t('nav.download') }}
               </v-btn>
             </div>
+            <v-row class="hero-stats mt-10" dense>
+              <v-col cols="4">
+                <strong>3</strong>
+                <span>{{ t('home.stats.editions') }}</span>
+              </v-col>
+              <v-col cols="4">
+                <strong>LTS</strong>
+                <span>{{ t('home.stats.base') }}</span>
+              </v-col>
+              <v-col cols="4">
+                <strong>Flatpak</strong>
+                <span>{{ t('home.stats.packages') }}</span>
+              </v-col>
+            </v-row>
           </v-col>
 
           <v-col cols="12" md="5" class="hero-visual d-flex justify-center" aria-hidden="true">
@@ -103,9 +128,14 @@ const destinations: Destination[] = [
               :elevation="0"
             >
               <v-card-item>
-                <v-card-title>{{ t(feature.title) }}</v-card-title>
+                <template #prepend>
+                  <v-avatar color="primary" variant="tonal" size="44">
+                    <v-icon :icon="t(feature.icon)" />
+                  </v-avatar>
+                </template>
+                <v-card-title class="text-wrap">{{ t(feature.title) }}</v-card-title>
               </v-card-item>
-              <v-card-text>{{ t(feature.description) }}</v-card-text>
+              <v-card-text class="pt-2">{{ t(feature.description) }}</v-card-text>
             </v-card>
           </v-col>
         </v-row>
@@ -135,6 +165,11 @@ const destinations: Destination[] = [
               :elevation="0"
             >
               <v-card-item>
+                <template #prepend>
+                  <v-avatar color="primary" variant="tonal" size="48">
+                    <v-icon :icon="t(destination.icon)" size="26" />
+                  </v-avatar>
+                </template>
                 <v-card-subtitle class="edition-subtitle px-0">
                   {{ t(destination.subtitle) }}
                 </v-card-subtitle>
@@ -211,6 +246,39 @@ const destinations: Destination[] = [
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.8;
   animation: text-enter 700ms ease-out 260ms both;
+}
+
+.hero-eyebrow {
+  animation: text-enter 700ms ease-out 60ms both;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-stats {
+  max-width: 520px;
+}
+
+.hero-stats :deep(.v-col) {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-right: 1.25rem;
+  border-right: 1px solid rgb(35 50 77 / 12%);
+}
+
+.hero-stats :deep(.v-col:last-child) {
+  border-right: 0;
+}
+
+.hero-stats strong {
+  color: #23324d;
+  font-size: 1.05rem;
+}
+
+.hero-stats span {
+  color: #68758a;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .hero-visual {
@@ -307,6 +375,7 @@ const destinations: Destination[] = [
   .hero-logo,
   .hero-title,
   .hero-subtitle,
+  .hero-eyebrow,
   .feature-card,
   .edition-card {
     animation: none;
@@ -315,17 +384,6 @@ const destinations: Destination[] = [
   .feature-card,
   .edition-card {
     transition: none;
-  }
-
-  @keyframes card-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(24px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
   }
 }
 

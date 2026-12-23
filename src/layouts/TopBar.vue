@@ -1,6 +1,6 @@
 <template>
   <v-app-bar :elevation="0" class="app-bar-glass px-2 px-sm-4">
-    <v-container fluid class="d-flex align-center pa-0">
+    <v-container fluid class="nav-grid pa-0">
       <div class="d-flex align-center">
         <v-btn
           variant="text"
@@ -150,8 +150,14 @@ const isLocaleSelected = (value: Locale) => locale.value === value
   animation: bar-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.nav-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
 .nav-links {
-  flex: 1 1 auto;
   min-width: 0;
   align-items: center;
   justify-content: center;
@@ -160,6 +166,7 @@ const isLocaleSelected = (value: Locale) => locale.value === value
 
 .nav-actions {
   align-items: center;
+  justify-content: flex-end;
   justify-self: end;
   flex-shrink: 0;
 }
@@ -177,10 +184,6 @@ const isLocaleSelected = (value: Locale) => locale.value === value
   flex-shrink: 0;
 }
 
-.logo-button:hover .logo-img {
-  animation: logo-hover 640ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
 .logo-button {
   box-shadow: none !important;
 }
@@ -194,18 +197,6 @@ const isLocaleSelected = (value: Locale) => locale.value === value
   opacity: 0;
 }
 
-.nav-links :deep(.v-btn),
-.nav-actions :deep(.v-btn:not(.v-btn--icon)) {
-  transition:
-    transform 180ms ease,
-    opacity 180ms ease;
-}
-
-.nav-links :deep(.v-btn:hover),
-.nav-actions :deep(.v-btn:not(.v-btn--icon):hover) {
-  transform: translateY(-2px);
-}
-
 @keyframes bar-enter {
   from {
     opacity: 0;
@@ -217,35 +208,15 @@ const isLocaleSelected = (value: Locale) => locale.value === value
   }
 }
 
-@keyframes logo-hover {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  35% {
-    transform: rotate(-4deg) scale(1.04);
-  }
-  70% {
-    transform: rotate(3deg) scale(1.04);
-  }
-  100% {
-    transform: rotate(0deg) scale(1);
+@media (max-width: 959.98px) {
+  .nav-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-bar-glass,
-  .logo-button:hover .logo-img {
+  .app-bar-glass {
     animation: none;
-  }
-
-  .nav-links :deep(.v-btn),
-  .nav-actions :deep(.v-btn:not(.v-btn--icon)) {
-    transition: none;
-  }
-
-  .nav-links :deep(.v-btn:hover),
-  .nav-actions :deep(.v-btn:not(.v-btn--icon):hover) {
-    transform: none;
   }
 }
 </style>
