@@ -1,3 +1,4 @@
+/* 覆盖 Vuetify 默认字体变量，补充中文系统字体回退 */
 :root {
   --v-font-body:
     Roboto, 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui,
@@ -5,10 +6,12 @@
   --v-font-heading: var(--v-font-body);
 }
 
+/* 锚点滚动默认使用平滑滚动 */
 html {
   scroll-behavior: smooth;
 }
 
+/* 用户偏好减少动态效果时关闭平滑滚动 */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

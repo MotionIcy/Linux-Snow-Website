@@ -1,8 +1,10 @@
 <script setup lang="ts">
+// 仅 404 页面使用的像素风字体
 import '@fontsource/press-start-2p/400.css'
 </script>
 
 <template>
+  <!-- 全屏居中的 404 页面 -->
   <section class="not-found-page" aria-labelledby="not-found-title">
     <div class="error-content">
       <v-icon
@@ -22,6 +24,7 @@ import '@fontsource/press-start-2p/400.css'
 </template>
 
 <style scoped>
+/* 向上覆盖 App Bar 并垂直居中错误内容 */
 .not-found-page {
   display: grid;
   min-height: 100vh;
@@ -58,6 +61,7 @@ import '@fontsource/press-start-2p/400.css'
   line-height: 1.7;
 }
 
+/* 错误内容淡入 */
 @keyframes appear {
   from {
     opacity: 0;
@@ -77,6 +81,7 @@ import '@fontsource/press-start-2p/400.css'
   }
 }
 
+/* 雪花图标缓慢旋转 */
 @keyframes snow-spin {
   to {
     transform: rotate(360deg);

@@ -2,12 +2,14 @@
 import mainBackground from '@/assets/img/Main.jpg'
 import favicon from '@/assets/favicon.svg'
 
+// 首页特性展示项
 interface Feature {
   title: string
   description: string
   icon: string
 }
 
+// 桌面版本入口项
 interface Destination {
   title: string
   subtitle: string
@@ -16,6 +18,7 @@ interface Destination {
   icon: string
 }
 
+// 首页特性数据（文案直接使用中文）
 const features: Feature[] = [
   {
     title: 'Ubuntu 26.04 LTS',
@@ -34,6 +37,7 @@ const features: Feature[] = [
   },
 ]
 
+// 三个可下载版本的入口数据
 const destinations: Destination[] = [
   {
     title: 'Arctic',
@@ -61,6 +65,7 @@ const destinations: Destination[] = [
 
 <template>
   <div>
+    <!-- 主视觉区：通过 CSS 变量传入背景图，内容覆盖在渐变遮罩之上 -->
     <section
       class="hero d-flex align-center"
       aria-labelledby="home-title"
@@ -68,6 +73,7 @@ const destinations: Destination[] = [
     >
       <v-container class="hero-container">
         <v-row align="center" class="py-16">
+          <!-- 左侧文案与操作按钮 -->
           <v-col cols="12" md="7" class="hero-copy">
             <v-chip color="primary" variant="tonal" class="hero-eyebrow mb-5">
               Ubuntu 26.04 LTS 桌面发行版
@@ -80,6 +86,7 @@ const destinations: Destination[] = [
             </div>
           </v-col>
 
+          <!-- 右侧装饰性 Logo，屏幕阅读器忽略 -->
           <v-col cols="12" md="5" class="hero-visual d-flex justify-center" aria-hidden="true">
             <img :src="favicon" alt="" class="hero-logo" />
           </v-col>
@@ -90,6 +97,7 @@ const destinations: Destination[] = [
 </template>
 
 <style scoped>
+/* 主视觉容器：向上延伸覆盖 App Bar 后方，并裁剪背景动画溢出 */
 .hero {
   position: relative;
   min-height: min(760px, 100svh);
@@ -98,6 +106,7 @@ const destinations: Destination[] = [
   isolation: isolate;
 }
 
+/* 背景图层：左侧浅色渐变保证文案可读，右侧露出图片 */
 .hero::before {
   position: absolute;
   z-index: -1;
@@ -105,9 +114,9 @@ const destinations: Destination[] = [
   background-image:
     linear-gradient(
       90deg,
-      rgb(var(--v-theme-background) / 94%) 0%,
-      rgb(var(--v-theme-background) / 80%) 43%,
-      rgb(var(--v-theme-background) / 16%) 100%
+      rgba(var(--v-theme-background), 0.94) 0%,
+      rgba(var(--v-theme-background), 0.8) 43%,
+      rgba(var(--v-theme-background), 0.16) 100%
     ),
     var(--hero-image);
   background-position: center;
@@ -116,15 +125,18 @@ const destinations: Destination[] = [
   content: '';
 }
 
+/* 为顶部 App Bar 留出空间，避免内容被遮挡 */
 .hero-container {
   padding-top: var(--v-layout-top, 64px);
 }
 
+/* 文案层级高于背景遮罩 */
 .hero-copy {
   position: relative;
   z-index: 1;
 }
 
+/* 主标题与副标题字号随视口缩放 */
 .hero-title {
   max-width: 580px;
   color: rgb(var(--v-theme-on-background));
@@ -149,6 +161,7 @@ const destinations: Destination[] = [
   letter-spacing: 0.02em;
 }
 
+/* 数据统计区（当前模板中暂未使用），保留响应式样式 */
 .hero-stats {
   max-width: 520px;
 }
@@ -176,11 +189,13 @@ const destinations: Destination[] = [
   line-height: 1.35;
 }
 
+/* 右侧 Logo 容器：延迟 1 秒后开始循环上下浮动 */
 .hero-visual {
   min-height: 360px;
   animation: logo-float 6s ease-in-out 1s infinite;
 }
 
+/* Logo 本身先播放入场动画，再交由外层容器执行浮动 */
 .hero-logo {
   display: block;
   width: clamp(120px, 16vw, 190px);
@@ -188,6 +203,7 @@ const destinations: Destination[] = [
   animation: logo-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
 }
 
+/* 以下为首页后续内容区块的保留样式 */
 .about-section {
   background: rgb(var(--v-theme-background));
   scroll-margin-top: calc(var(--v-layout-top, 64px) + 1rem);
@@ -234,13 +250,14 @@ const destinations: Destination[] = [
   letter-spacing: 0.02em;
 }
 
+/* 移动端：增强背景遮罩，将 Logo 缩小并放到右下角作为装饰 */
 @media (max-width: 959px) {
   .hero::before {
     background-image:
       linear-gradient(
         90deg,
-        rgb(var(--v-theme-background) / 91%),
-        rgb(var(--v-theme-background) / 75%)
+        rgba(var(--v-theme-background), 0.91),
+        rgba(var(--v-theme-background), 0.75)
       ),
       var(--hero-image);
   }
@@ -260,6 +277,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* 用户偏好减少动态效果时关闭所有动画与过渡 */
 @media (prefers-reduced-motion: reduce) {
   .hero::before,
   .hero-visual,
@@ -278,6 +296,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* 背景图轻微缩放入场 */
 @keyframes backdrop-enter {
   from {
     opacity: 0.7;
@@ -290,6 +309,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* Logo 向上淡入 */
 @keyframes logo-enter {
   from {
     opacity: 0;
@@ -302,6 +322,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* Logo 循环悬浮动画 */
 @keyframes logo-float {
   0%,
   100% {
@@ -313,6 +334,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* 卡片依次向上淡入 */
 @keyframes card-reveal {
   from {
     opacity: 0;
@@ -325,6 +347,7 @@ const destinations: Destination[] = [
   }
 }
 
+/* 文案向上淡入 */
 @keyframes text-enter {
   from {
     opacity: 0;
