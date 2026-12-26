@@ -7,22 +7,18 @@
         </v-btn>
       </div>
 
-      <nav class="nav-links d-none d-md-flex ga-1" :aria-label="t('nav.main')">
+      <nav class="nav-links d-none d-md-flex ga-1" :aria-label="'主导航'">
         <v-btn v-for="item in tabs" :key="item.title" variant="text" :to="item.to">
-          {{ t(item.title) }}
+          {{ item.title }}
         </v-btn>
       </nav>
 
       <div class="nav-actions d-flex ga-1 justify-end">
         <template v-if="mdAndUp">
-          <v-btn variant="text" :to="{ name: 'about' }">
-            {{ t('nav.about') }}
-          </v-btn>
+          <v-btn variant="text" :to="{ name: 'about' }"> 关于 </v-btn>
           <v-menu location="bottom end" min-width="180">
             <template #activator="{ props }">
-              <v-btn v-bind="props" variant="text" append-icon="mdi-chevron-down">
-                {{ t('nav.links') }}
-              </v-btn>
+              <v-btn v-bind="props" variant="text" append-icon="mdi-chevron-down"> 链接 </v-btn>
             </template>
             <v-list density="compact">
               <v-list-item
@@ -32,42 +28,34 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 :prepend-icon="link.icon"
-                :title="t(link.title)"
+                :title="link.title"
               />
             </v-list>
           </v-menu>
-          <v-btn variant="flat" color="primary" :to="{ name: 'download' }">
-            {{ t('nav.download') }}
-          </v-btn>
+          <v-btn variant="flat" color="primary" :to="{ name: 'download' }"> 下载 </v-btn>
         </template>
 
         <v-btn
           v-if="!mdAndUp"
           icon="mdi-menu"
           variant="text"
-          :aria-label="t('nav.openMenu')"
+          :aria-label="'打开菜单'"
           @click="drawer = true"
         />
 
         <v-menu location="bottom end" min-width="160">
           <template #activator="{ props }">
-            <v-btn
-              v-bind="props"
-              icon="mdi-translate"
-              variant="text"
-              :aria-label="t('language.select')"
-            />
+            <v-btn v-bind="props" icon="mdi-translate" variant="text" :aria-label="'选择语言'" />
           </template>
-          <v-list density="compact">
+          <v-list density="compact" nav>
             <v-list-item
               v-for="language in languages"
               :key="language.value"
-              :active="isLocaleSelected(language.value)"
-              @click="setLocale(language.value)"
+              :active="language.value === currentLocale"
             >
               <v-list-item-title>{{ language.title }}</v-list-item-title>
               <template #append>
-                <v-icon v-if="isLocaleSelected(language.value)" icon="mdi-check" size="small" />
+                <v-icon v-if="language.value === currentLocale" icon="mdi-check" size="small" />
               </template>
             </v-list-item>
           </v-list>
@@ -80,10 +68,10 @@
     <v-list nav>
       <template v-for="(item, index) in menuLinks" :key="item.title">
         <v-divider v-if="index === tabs.length" class="my-2" />
-        <v-list-item :to="item.to" :title="t(item.title)" @click="drawer = false" />
+        <v-list-item :to="item.to" :title="item.title" @click="drawer = false" />
       </template>
       <v-divider class="my-2" />
-      <v-list-subheader>{{ t('nav.links') }}</v-list-subheader>
+      <v-list-subheader>链接</v-list-subheader>
       <v-list-item
         v-for="link in externalLinks"
         :key="link.href"
@@ -91,7 +79,7 @@
         target="_blank"
         rel="noopener noreferrer"
         :prepend-icon="link.icon"
-        :title="t(link.title)"
+        :title="link.title"
         @click="drawer = false"
       />
     </v-list>
@@ -102,12 +90,10 @@
 import { ref } from 'vue'
 import { useDisplay } from 'vuetify'
 import { externalLinks, languages, menuLinks, tabs } from '@/config/navigation'
-import { locale, setLocale, t, type Locale } from '@/i18n'
 
 const { mdAndUp } = useDisplay()
 const drawer = ref(false)
-
-const isLocaleSelected = (value: Locale) => locale.value === value
+const currentLocale = 'zh'
 </script>
 
 <style scoped>

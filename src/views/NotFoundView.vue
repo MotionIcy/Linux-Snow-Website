@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import '@fontsource/press-start-2p/400.css'
-import { t } from '@/i18n'
 </script>
 
 <template>
@@ -14,9 +13,9 @@ import { t } from '@/i18n'
         aria-hidden="true"
       />
       <h1 id="not-found-title" class="error-title">404 NOT FOUND</h1>
-      <p class="error-message">{{ t('notFound.message') }}</p>
+      <p class="error-message">找不到页面</p>
       <v-btn :to="{ name: 'home' }" color="primary" prepend-icon="mdi-home" variant="flat">
-        {{ t('notFound.home') }}
+        返回首页
       </v-btn>
     </div>
   </section>

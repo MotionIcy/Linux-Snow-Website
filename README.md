@@ -7,15 +7,12 @@ A responsive Linux Snow website built with Vue 3, TypeScript, Vuetify, and Vite.
 ```text
 src/
 ├── assets/          # Images, logo, and favicon
-├── components/      # Shared UI components
 ├── config/          # Navigation and link configuration
 ├── layouts/         # Shared page layouts (TopBar)
-├── locales/         # Translation messages (zh / en)
 ├── plugins/         # Vuetify setup and theme
 ├── router/          # Route definitions
 ├── views/           # Page components
 ├── App.vue
-├── i18n.ts
 ├── main.ts
 └── styles.css
 ```

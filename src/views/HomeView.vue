@@ -1,61 +1,60 @@
 <script setup lang="ts">
 import mainBackground from '@/assets/img/Main.jpg'
 import favicon from '@/assets/favicon.svg'
-import { t, type TranslationKey } from '@/i18n'
 
 interface Feature {
-  title: TranslationKey
-  description: TranslationKey
-  icon: TranslationKey
+  title: string
+  description: string
+  icon: string
 }
 
 interface Destination {
-  title: TranslationKey
-  subtitle: TranslationKey
-  description: TranslationKey
+  title: string
+  subtitle: string
+  description: string
   routeName: 'arctic' | 'antarctic' | 'plasma'
-  icon: TranslationKey
+  icon: string
 }
 
 const features: Feature[] = [
   {
-    title: 'home.feature.base.title',
-    description: 'home.feature.base.description',
-    icon: 'home.feature.base.icon',
+    title: 'Ubuntu 26.04 LTS',
+    description: '以 Ubuntu 26.04 LTS 为基础构建。',
+    icon: 'mdi-package-variant',
   },
   {
-    title: 'home.feature.ready.title',
-    description: 'home.feature.ready.description',
-    icon: 'home.feature.ready.icon',
+    title: '开箱即用',
+    description: '为日常使用准备好桌面环境，减少安装后的初始配置。',
+    icon: 'mdi-desktop-classic',
   },
   {
-    title: 'home.feature.flatpak.title',
-    description: 'home.feature.flatpak.description',
-    icon: 'home.feature.flatpak.icon',
+    title: 'Flatpak 优先',
+    description: '反对以 Snap 作为默认应用格式，桌面应用优先采用 Flatpak。',
+    icon: 'mdi-storefront-outline',
   },
 ]
 
 const destinations: Destination[] = [
   {
-    title: 'destination.arctic.title',
-    subtitle: 'destination.arctic.subtitle',
-    description: 'destination.arctic.description',
+    title: 'Arctic',
+    subtitle: '北极版',
+    description: '基于 GNOME，强调简洁的桌面层次、自然的操作流程与清晰的信息结构。',
     routeName: 'arctic',
-    icon: 'destination.arctic.icon',
+    icon: 'mdi-snowflake',
   },
   {
-    title: 'destination.antarctic.title',
-    subtitle: 'destination.antarctic.subtitle',
-    description: 'destination.antarctic.description',
+    title: 'Antarctic',
+    subtitle: '南极版',
+    description: '基于 GNOME，提供直接、稳定且高效的桌面工作区与常用操作入口。',
     routeName: 'antarctic',
-    icon: 'destination.antarctic.icon',
+    icon: 'mdi-snowflake-variant',
   },
   {
-    title: 'destination.plasma.title',
-    subtitle: 'destination.plasma.subtitle',
-    description: 'destination.plasma.description',
+    title: 'Plasma',
+    subtitle: '等离版',
+    description: '基于 KDE Plasma，以模块化组件、丰富选项和灵活布局打造个性化桌面。',
     routeName: 'plasma',
-    icon: 'destination.plasma.icon',
+    icon: 'mdi-desktop-classic',
   },
 ]
 </script>
@@ -71,117 +70,18 @@ const destinations: Destination[] = [
         <v-row align="center" class="py-16">
           <v-col cols="12" md="7" class="hero-copy">
             <v-chip color="primary" variant="tonal" class="hero-eyebrow mb-5">
-              {{ t('home.eyebrow') }}
+              Ubuntu 26.04 LTS 桌面发行版
             </v-chip>
-            <h1 id="home-title" class="hero-title">{{ t('home.title') }}</h1>
-            <p class="hero-subtitle mt-4">{{ t('home.subtitle') }}</p>
+            <h1 id="home-title" class="hero-title">Linux Snow</h1>
+            <p class="hero-subtitle mt-4">现代化新手友好的 Linux 发行版</p>
             <div class="d-flex flex-wrap ga-3 mt-6">
-              <v-btn variant="text" :to="{ name: 'about' }">
-                {{ t('home.discover') }}
-              </v-btn>
-              <v-btn variant="flat" color="primary" :to="{ name: 'download' }">
-                {{ t('nav.download') }}
-              </v-btn>
+              <v-btn variant="text" :to="{ name: 'about' }">了解 Linux Snow</v-btn>
+              <v-btn variant="flat" color="primary" :to="{ name: 'download' }">下载</v-btn>
             </div>
-            <v-row class="hero-stats mt-10" dense>
-              <v-col cols="4">
-                <strong>3</strong>
-                <span>{{ t('home.stats.editions') }}</span>
-              </v-col>
-              <v-col cols="4">
-                <strong>LTS</strong>
-                <span>{{ t('home.stats.base') }}</span>
-              </v-col>
-              <v-col cols="4">
-                <strong>Flatpak</strong>
-                <span>{{ t('home.stats.packages') }}</span>
-              </v-col>
-            </v-row>
           </v-col>
 
           <v-col cols="12" md="5" class="hero-visual d-flex justify-center" aria-hidden="true">
             <img :src="favicon" alt="" class="hero-logo" />
-          </v-col>
-        </v-row>
-      </v-container>
-    </section>
-
-    <section id="about" class="about-section py-16" aria-labelledby="about-title">
-      <v-container>
-        <header class="section-heading mb-10">
-          <h2 id="about-title" class="section-title">{{ t('home.about.title') }}</h2>
-          <p class="section-description mt-3">{{ t('home.about.description') }}</p>
-        </header>
-
-        <v-row>
-          <v-col
-            v-for="(feature, index) in features"
-            :key="feature.title"
-            cols="12"
-            md="4"
-            :style="{ '--card-delay': `${80 + index * 80}ms` }"
-          >
-            <v-card class="feature-card h-100" variant="outlined" rounded="lg" :elevation="0">
-              <v-card-item>
-                <template #prepend>
-                  <v-avatar color="primary" variant="tonal" size="44">
-                    <v-icon :icon="t(feature.icon)" />
-                  </v-avatar>
-                </template>
-                <v-card-title class="text-wrap">{{ t(feature.title) }}</v-card-title>
-              </v-card-item>
-              <v-card-text class="pt-2">{{ t(feature.description) }}</v-card-text>
-            </v-card>
-          </v-col>
-        </v-row>
-      </v-container>
-    </section>
-
-    <section class="editions-section py-16" aria-labelledby="explore-title">
-      <v-container>
-        <header class="section-heading mb-8">
-          <h2 id="explore-title" class="section-title">{{ t('home.explore.heading') }}</h2>
-          <p class="section-description mt-3">{{ t('home.explore.subtitle') }}</p>
-        </header>
-
-        <v-row>
-          <v-col
-            v-for="(destination, index) in destinations"
-            :key="destination.routeName"
-            cols="12"
-            md="4"
-            :style="{ '--card-delay': `${80 + index * 80}ms` }"
-          >
-            <v-card
-              :to="{ name: destination.routeName }"
-              class="edition-card h-100"
-              variant="outlined"
-              rounded="lg"
-              :elevation="0"
-            >
-              <v-card-item>
-                <template #prepend>
-                  <v-avatar color="primary" variant="tonal" size="48">
-                    <v-icon :icon="t(destination.icon)" size="26" />
-                  </v-avatar>
-                </template>
-                <v-card-subtitle class="edition-subtitle px-0">
-                  {{ t(destination.subtitle) }}
-                </v-card-subtitle>
-                <v-card-title>{{ t(destination.title) }}</v-card-title>
-              </v-card-item>
-              <v-card-text>{{ t(destination.description) }}</v-card-text>
-              <v-card-actions class="px-4 pb-4">
-                <v-btn
-                  variant="text"
-                  color="primary"
-                  :to="{ name: destination.routeName }"
-                  append-icon="mdi-arrow-right"
-                >
-                  {{ t('destination.action') }}
-                </v-btn>
-              </v-card-actions>
-            </v-card>
           </v-col>
         </v-row>
       </v-container>
