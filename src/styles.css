@@ -1,5 +1,16 @@
 :root {
-  --v-font-body: Roboto, "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
-    "PingFang SC", system-ui, sans-serif;
+  --v-font-body:
+    Roboto, 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui,
+    sans-serif;
   --v-font-heading: var(--v-font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

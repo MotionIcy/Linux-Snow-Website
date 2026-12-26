@@ -13,7 +13,7 @@ interface Destination {
   title: TranslationKey
   subtitle: TranslationKey
   description: TranslationKey
-  to: string
+  routeName: 'arctic' | 'antarctic' | 'plasma'
   icon: TranslationKey
 }
 
@@ -40,28 +40,28 @@ const destinations: Destination[] = [
     title: 'destination.arctic.title',
     subtitle: 'destination.arctic.subtitle',
     description: 'destination.arctic.description',
-    to: '/arctic',
+    routeName: 'arctic',
     icon: 'destination.arctic.icon',
   },
   {
     title: 'destination.antarctic.title',
     subtitle: 'destination.antarctic.subtitle',
     description: 'destination.antarctic.description',
-    to: '/antarctic',
+    routeName: 'antarctic',
     icon: 'destination.antarctic.icon',
   },
   {
     title: 'destination.plasma.title',
     subtitle: 'destination.plasma.subtitle',
     description: 'destination.plasma.description',
-    to: '/plasma',
+    routeName: 'plasma',
     icon: 'destination.plasma.icon',
   },
 ]
 </script>
 
 <template>
-  <main>
+  <div>
     <section
       class="hero d-flex align-center"
       aria-labelledby="home-title"
@@ -121,12 +121,7 @@ const destinations: Destination[] = [
             md="4"
             :style="{ '--card-delay': `${80 + index * 80}ms` }"
           >
-            <v-card
-              class="feature-card h-100"
-              variant="outlined"
-              rounded="lg"
-              :elevation="0"
-            >
+            <v-card class="feature-card h-100" variant="outlined" rounded="lg" :elevation="0">
               <v-card-item>
                 <template #prepend>
                   <v-avatar color="primary" variant="tonal" size="44">
@@ -152,13 +147,13 @@ const destinations: Destination[] = [
         <v-row>
           <v-col
             v-for="(destination, index) in destinations"
-            :key="destination.to"
+            :key="destination.routeName"
             cols="12"
             md="4"
             :style="{ '--card-delay': `${80 + index * 80}ms` }"
           >
             <v-card
-              :to="destination.to"
+              :to="{ name: destination.routeName }"
               class="edition-card h-100"
               variant="outlined"
               rounded="lg"
@@ -180,7 +175,7 @@ const destinations: Destination[] = [
                 <v-btn
                   variant="text"
                   color="primary"
-                  :to="destination.to"
+                  :to="{ name: destination.routeName }"
                   append-icon="mdi-arrow-right"
                 >
                   {{ t('destination.action') }}
@@ -191,7 +186,7 @@ const destinations: Destination[] = [
         </v-row>
       </v-container>
     </section>
-  </main>
+  </div>
 </template>
 
 <style scoped>
@@ -210,9 +205,9 @@ const destinations: Destination[] = [
   background-image:
     linear-gradient(
       90deg,
-      rgb(247 249 253 / 94%) 0%,
-      rgb(247 249 253 / 80%) 43%,
-      rgb(247 249 253 / 16%) 100%
+      rgb(var(--v-theme-background) / 94%) 0%,
+      rgb(var(--v-theme-background) / 80%) 43%,
+      rgb(var(--v-theme-background) / 16%) 100%
     ),
     var(--hero-image);
   background-position: center;
@@ -232,7 +227,7 @@ const destinations: Destination[] = [
 
 .hero-title {
   max-width: 580px;
-  color: #23324d;
+  color: rgb(var(--v-theme-on-background));
   font-size: clamp(2.8rem, 5.2vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -242,7 +237,7 @@ const destinations: Destination[] = [
 
 .hero-subtitle {
   max-width: 580px;
-  color: #4c5a70;
+  color: rgba(var(--v-theme-on-background), 0.72);
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.8;
   animation: text-enter 700ms ease-out 260ms both;
@@ -263,7 +258,7 @@ const destinations: Destination[] = [
   gap: 0.15rem;
   min-width: 0;
   padding-right: 1.25rem;
-  border-right: 1px solid rgb(35 50 77 / 12%);
+  border-right: 1px solid rgba(var(--v-theme-on-background), 0.12);
 }
 
 .hero-stats :deep(.v-col:last-child) {
@@ -271,12 +266,12 @@ const destinations: Destination[] = [
 }
 
 .hero-stats strong {
-  color: #23324d;
+  color: rgb(var(--v-theme-on-background));
   font-size: 1.05rem;
 }
 
 .hero-stats span {
-  color: #68758a;
+  color: rgba(var(--v-theme-on-background), 0.64);
   font-size: 0.78rem;
   line-height: 1.35;
 }
@@ -294,12 +289,12 @@ const destinations: Destination[] = [
 }
 
 .about-section {
-  background: #f5f7fa;
+  background: rgb(var(--v-theme-background));
   scroll-margin-top: calc(var(--v-layout-top, 64px) + 1rem);
 }
 
 .editions-section {
-  background: #fff;
+  background: rgb(var(--v-theme-surface));
 }
 
 .section-heading {
@@ -307,43 +302,34 @@ const destinations: Destination[] = [
 }
 
 .section-title {
-  color: #27364f;
+  color: rgb(var(--v-theme-on-surface));
   font-size: clamp(1.7rem, 3.5vw, 2.2rem);
   font-weight: 600;
   letter-spacing: -0.025em;
 }
 
 .section-description {
-  color: #5e6b80;
+  color: rgba(var(--v-theme-on-surface), 0.68);
   line-height: 1.8;
 }
 
 .feature-card,
 .edition-card {
-  border-color: #e7ebf2;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
-}
-
-.feature-card {
-  animation: card-reveal 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--card-delay, 80ms);
-}
-
-.edition-card {
   animation: card-reveal 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--card-delay, 80ms);
 }
 
 .feature-card:hover,
 .edition-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgb(43 67 106 / 9%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--v-theme-on-background), 0.08) !important;
 }
 
 .edition-subtitle {
-  color: #5779b2;
+  color: rgb(var(--v-theme-primary));
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -351,7 +337,12 @@ const destinations: Destination[] = [
 @media (max-width: 959px) {
   .hero::before {
     background-image:
-      linear-gradient(90deg, rgb(247 249 253 / 91%), rgb(247 249 253 / 75%)), var(--hero-image);
+      linear-gradient(
+        90deg,
+        rgb(var(--v-theme-background) / 91%),
+        rgb(var(--v-theme-background) / 75%)
+      ),
+      var(--hero-image);
   }
 
   .hero-visual {
@@ -392,6 +383,7 @@ const destinations: Destination[] = [
     opacity: 0.7;
     transform: scale(1.035);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -403,6 +395,7 @@ const destinations: Destination[] = [
     opacity: 0;
     transform: translateY(14px) scale(0.94);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -414,8 +407,21 @@ const destinations: Destination[] = [
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-7px);
+  }
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -424,6 +430,7 @@ const destinations: Destination[] = [
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
