@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Arctic Edition</title>
+  <!-- 北极图标：上方绿色条 + 带边框的圆 -->
+  <rect x="36" y="31" width="48" height="12" fill="#39C98A" />
+  <circle cx="60" cy="70" r="19" fill="#FFFFFF" stroke="#39C98A" stroke-width="12" />
+  <!-- 文字：版本名（条型同色加粗）+ Edition -->
+  <text x="136" y="73" xml:space="preserve" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="36" fill="#5B6675"><tspan font-weight="700" fill="#39C98A">Arctic</tspan><tspan font-weight="500"> Edition</tspan></text>
+</svg>

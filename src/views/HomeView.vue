@@ -1,71 +1,11 @@
 <script setup lang="ts">
 import mainBackground from '@/assets/img/Main.jpg'
 import favicon from '@/assets/favicon.svg'
-
-// 首页特性展示项
-interface Feature {
-  title: string
-  description: string
-  icon: string
-}
-
-// 桌面版本入口项
-interface Destination {
-  title: string
-  subtitle: string
-  description: string
-  routeName: 'arctic' | 'antarctic' | 'plasma'
-  icon: string
-}
-
-// 首页特性数据（文案直接使用中文）
-const features: Feature[] = [
-  {
-    title: 'Ubuntu 26.04 LTS',
-    description: '以 Ubuntu 26.04 LTS 为基础构建。',
-    icon: 'mdi-package-variant',
-  },
-  {
-    title: '开箱即用',
-    description: '为日常使用准备好桌面环境，减少安装后的初始配置。',
-    icon: 'mdi-desktop-classic',
-  },
-  {
-    title: 'Flatpak 优先',
-    description: '反对以 Snap 作为默认应用格式，桌面应用优先采用 Flatpak。',
-    icon: 'mdi-storefront-outline',
-  },
-]
-
-// 三个可下载版本的入口数据
-const destinations: Destination[] = [
-  {
-    title: 'Arctic',
-    subtitle: '北极版',
-    description: '基于 GNOME，强调简洁的桌面层次、自然的操作流程与清晰的信息结构。',
-    routeName: 'arctic',
-    icon: 'mdi-snowflake',
-  },
-  {
-    title: 'Antarctic',
-    subtitle: '南极版',
-    description: '基于 GNOME，提供直接、稳定且高效的桌面工作区与常用操作入口。',
-    routeName: 'antarctic',
-    icon: 'mdi-snowflake-variant',
-  },
-  {
-    title: 'Plasma',
-    subtitle: '等离版',
-    description: '基于 KDE Plasma，以模块化组件、丰富选项和灵活布局打造个性化桌面。',
-    routeName: 'plasma',
-    icon: 'mdi-desktop-classic',
-  },
-]
 </script>
 
 <template>
   <div>
-    <!-- 主视觉区：通过 CSS 变量传入背景图，内容覆盖在渐变遮罩之上 -->
+    <!-- 主要区 -->
     <section
       class="hero d-flex align-center"
       aria-labelledby="home-title"
@@ -75,9 +15,7 @@ const destinations: Destination[] = [
         <v-row align="center" class="py-16">
           <!-- 左侧文案与操作按钮 -->
           <v-col cols="12" md="7" class="hero-copy">
-            <v-chip color="primary" variant="tonal" class="hero-eyebrow mb-5">
-              Ubuntu 26.04 LTS 桌面发行版
-            </v-chip>
+            <v-chip color="primary" variant="tonal" class="hero-eyebrow mb-5"> v26.1 </v-chip>
             <h1 id="home-title" class="hero-title">Linux Snow</h1>
             <p class="hero-subtitle mt-4">现代化新手友好的 Linux 发行版</p>
             <div class="d-flex flex-wrap ga-3 mt-6">
@@ -86,7 +24,7 @@ const destinations: Destination[] = [
             </div>
           </v-col>
 
-          <!-- 右侧装饰性 Logo，屏幕阅读器忽略 -->
+          <!-- 右侧装饰性 Logo -->
           <v-col cols="12" md="5" class="hero-visual d-flex justify-center" aria-hidden="true">
             <img :src="favicon" alt="" class="hero-logo" />
           </v-col>

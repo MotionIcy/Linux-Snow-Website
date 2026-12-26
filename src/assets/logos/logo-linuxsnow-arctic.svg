@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Linux Snow — Arctic Edition</title>
+  <defs>
+    <!-- 雪花主标（与 logo.svg 相同的路径与比例） -->
+    <g id="snow-arm">
+      <path d="M50 50V8" />
+      <path d="M50 28L39 16.5" />
+      <path d="M50 28L61 16.5" />
+    </g>
+    <!-- 版本强调色渐变：Snow 文字 -->
+    <linearGradient id="accent-text" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4AD69A"/>
+      <stop offset="1" stop-color="#2FBE80"/>
+    </linearGradient>
+    <!-- 雪花柔和投影 -->
+    <filter id="soft-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <!-- 主标题：沿用 logo.svg 的雪花 + “Linux Snow”，整体左移上移以收紧画布 -->
+  <g transform="translate(-8 -6)">
+    <g transform="translate(23 25) scale(0.7)" filter="url(#soft-shadow)">
+      <g stroke="#16202B" stroke-width="6.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+        <use href="#snow-arm" />
+        <use href="#snow-arm" transform="rotate(60 50 50)" />
+        <use href="#snow-arm" transform="rotate(120 50 50)" />
+        <use href="#snow-arm" transform="rotate(180 50 50)" />
+        <use href="#snow-arm" transform="rotate(240 50 50)" />
+        <use href="#snow-arm" transform="rotate(300 50 50)" />
+      </g>
+    </g>
+    <!-- 主标题文字：Linux 为墨色，Snow 使用版本强调色渐变 -->
+    <text x="124" y="75" xml:space="preserve" font-family="Inter, 'Noto Sans SC', 'Noto Sans', sans-serif" font-size="46" font-weight="600" letter-spacing="-1.2"><tspan fill="#16202B">Linux</tspan><tspan fill="url(#accent-text)"> Snow</tspan></text>
+  </g>
+
+  <!-- 副标题：版本名 + Edition -->
+  <text x="120" y="104" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#5B6675" letter-spacing="2.8">ARCTIC EDITION</text>
+</svg>
